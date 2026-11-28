@@ -81,10 +81,12 @@ erDiagram
 
 El esquema incluye **dos relaciones recursivas**, que son lo que le da interés al modelo:
 
-- `idiomas.código_padre` → `idiomas.código`, que representa la filiación entre lenguas (el español deriva del latín, que deriva del protoindoeuropeo) y convierte la tabla en un árbol genealógico recorrible con consultas recursivas.
+- `idiomas.codigo_padre` → `idiomas.codigo`, que representa la filiación entre lenguas (el español deriva del latín, que deriva del protoindoeuropeo) y convierte la tabla en un árbol genealógico recorrible con consultas recursivas.
 - `profesores.dni_mentor` → `profesores.dni`, que representa la supervisión entre docentes.
 
-Hay además dos relaciones N:M resueltas con tablas intermedias (`escribe`, `inscripciones`) y una relación ternaria débil en `préstamos`, cuya clave primaria incluye la fecha para permitir que un mismo socio tome prestado el mismo libro en momentos distintos.
+Hay además dos relaciones N:M resueltas con tablas intermedias (`escribe`, `inscripciones`) y una relación ternaria débil en `prestamos`, cuya clave primaria incluye la fecha para permitir que un mismo socio tome prestado el mismo libro en momentos distintos.
+
+Los nombres de tablas y columnas van sin tildes por portabilidad entre clientes y sistemas; los datos sí conservan la ortografía correcta del español. El diseño original de la asignatura empleaba identificadores acentuados.
 
 El diseño conceptual original, dibujado a mano, está en `esquema_entidad_relacion.png`.
 
@@ -133,3 +135,5 @@ SQLite **no** sirve: no implementa los cuantificadores `ANY` y `ALL` que usan la
 **La consulta (e) aproxima "lengua germánica" como "hija directa del protoindoeuropeo".** Con los datos actuales eso incluye el latín, que no es germánico. El esquema solo almacena cadenas de filiación, sin etiquetas de familia, así que no hay forma de expresar la condición correctamente sin introducir nodos intermedios (protogermánico, protoitálico) y resolver la consulta de forma recursiva, como en (j). La especificación menciona el protoitálico, pero el conjunto de datos de ejemplo no lo incluye y el latín cuelga directamente de la raíz.
 
 Es un límite del modelo, no de la consulta: una jerarquía de filiación pura no distingue entre "ser descendiente de" y "pertenecer a la familia X" salvo que la familia sea un nodo explícito del árbol.
+
+**Con el conjunto de datos de ejemplo, esa misma consulta (e) no devuelve filas**, porque los seis libros se reparten entre seis idiomas distintos y ningún idioma supera a los demás en número. La consulta es correcta; el conjunto de datos es demasiado pequeño para ilustrarla.
